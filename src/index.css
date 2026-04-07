@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0a18;
+    color: #e0e0eb;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a18;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a48;
+    border-radius: 99px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a5c;
+  }
+
+  ::selection {
+    background: rgba(168, 245, 0, 0.2);
+    color: #a8f500;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #e0e0eb;
+    -webkit-box-shadow: 0 0 0px 1000px #14142a inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(20, 20, 42, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-hover {
+    transition: all 0.2s ease;
+  }
+
+  .glass-hover:hover {
+    background: rgba(30, 30, 56, 0.8);
+    border-color: rgba(168, 245, 0, 0.15);
+  }
+
+  .volt-border {
+    border: 1px solid rgba(168, 245, 0, 0.3);
+  }
+
+  .volt-glow {
+    box-shadow: 0 0 20px rgba(168, 245, 0, 0.15);
+  }
+
+  .card {
+    @apply glass rounded-2xl p-6 shadow-card;
+  }
+
+  .btn-primary {
+    @apply bg-volt-400 text-ink-950 font-semibold font-display rounded-xl px-5 py-2.5 hover:bg-volt-300 transition-all duration-200 hover:shadow-glow active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply glass glass-hover text-ink-200 font-medium rounded-xl px-5 py-2.5 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-ink-300 hover:text-volt-400 font-medium rounded-xl px-4 py-2 transition-all duration-200 hover:bg-ink-800/50;
+  }
+
+  .input-field {
+    @apply w-full bg-ink-800/60 border border-ink-600/50 text-ink-100 placeholder-ink-400 rounded-xl px-4 py-3 
+    focus:outline-none focus:border-volt-400/60 focus:bg-ink-800 focus:shadow-glow
+    transition-all duration-200 font-sans text-sm;
+  }
+
+  .label {
+    @apply block text-ink-300 text-xs font-medium mb-1.5 font-display uppercase tracking-wider;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-ink-300 hover:text-volt-400 hover:bg-ink-800/60
+    transition-all duration-200 font-medium text-sm;
+  }
+
+  .sidebar-link.active {
+    @apply text-volt-400 bg-volt-400/10 border border-volt-400/20;
+  }
+
+  .stat-card {
+    @apply card hover:border-volt-400/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow cursor-default;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono font-medium;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.05) 50%, transparent 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* Chat message styles */
+.chat-message-user {
+  animation: slideUp 0.3s ease-out;
+}
+
+.chat-message-bot {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Custom range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #a8f500;
+  cursor: pointer;
+  margin-top: -6px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #2a2a48;
+  border-radius: 99px;
+}
+
+/* Recharts custom */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #14142a !important;
+  border: 1px solid #2a2a48 !important;
+  border-radius: 12px !important;
+}
